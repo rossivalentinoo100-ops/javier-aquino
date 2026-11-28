@@ -7,7 +7,13 @@
 <meta name="description" content="Dr. Javier Aquino, abogado especializado en Derecho Previsional desde 2012. Jubilaciones, pensiones, retiro por invalidez, PUAM y trámites ante ANSES. Atención presencial en Villa Ocampo (Santa Fe) y a distancia, con matrícula federal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#141312">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141312'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23c9ad84'%3EJA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Dr. Javier Aquino · Abogado previsionalista">
+<meta property="og:description" content="Jubilaciones, pensiones, retiro por invalidez y trámites ante ANSES. Atención presencial en Villa Ocampo (Santa Fe) y a distancia.">
 <style>
 :root{
   --cream:#f5f1ea; --cream-2:#ece6dc; --ink:#141312; --ink-2:#1d1b19; --muted:#6b655d;
@@ -32,6 +38,7 @@ strong{font-weight:500}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:.3s;border:1px solid var(--ink);cursor:pointer}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .btn svg{width:16px;height:16px}
 .btn-dark{background:var(--ink);color:var(--cream)}
 .btn-dark:hover{background:var(--gold);border-color:var(--gold)}
@@ -46,7 +53,7 @@ strong{font-weight:500}
 .link:hover svg{transform:translateX(4px)}
 
 /* Header */
-header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(245,241,234,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(245,241,234,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
 header.scrolled{border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
 .brand{line-height:1}
@@ -180,10 +187,10 @@ section{padding:90px 0}
 .compare{display:grid;gap:14px;margin-top:18px}
 .compare>div{border:1px solid var(--line);padding:22px 20px}
 .compare>div.dark{background:var(--ink);border-color:var(--ink)}
-.compare>div.dark h5,.compare>div.dark li{color:rgba(245,241,234,.8)}
-.compare>div.dark h5 b{color:var(--cream)}
-.compare h5{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px}
-.compare h5 b{display:block;font-family:var(--serif);font-size:1.4rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:4px;font-weight:500}
+.compare>div.dark h4,.compare>div.dark li{color:rgba(245,241,234,.8)}
+.compare>div.dark h4 b{color:var(--cream)}
+.case-body .compare h4{font-family:var(--sans);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 12px}
+.case-body .compare h4 b{display:block;font-family:var(--serif);font-size:1.4rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:4px;font-weight:500}
 .compare ul{list-style:none;display:grid;gap:8px}
 .compare li{font-size:.9rem;color:var(--muted);padding-left:18px;position:relative}
 .compare li::before{content:"—";position:absolute;left:0;color:var(--gold)}
@@ -264,7 +271,7 @@ footer{background:var(--ink-2);color:rgba(245,241,234,.62);padding:70px 0 96px;f
 footer .brand b{color:var(--cream)}
 footer .brand small{color:rgba(245,241,234,.45)}
 .foot-grid{display:grid;gap:40px}
-footer h5{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,241,234,.4);font-weight:500;margin-bottom:16px}
+footer .foot-h{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,241,234,.4);font-weight:500;margin-bottom:16px}
 footer ul{list-style:none;display:grid;gap:9px}
 footer a:hover{color:var(--gold-soft)}
 .foot-bottom{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.72rem}
@@ -324,6 +331,24 @@ section[id]{scroll-margin-top:72px}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></symbol>
+  <symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-shield-plus" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12h6"/><path d="M12 9v6"/></symbol>
+  <symbol id="i-user-round-check" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="m16 19 2 2 4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
 
 <header id="top">
   <div class="wrap nav">
@@ -349,7 +374,7 @@ section[id]{scroll-margin-top:72px}
   <a href="#casos">Casos de éxito</a>
   <a href="#preguntas">Preguntas</a>
   <a href="#contacto">Contacto</a>
-  <a class="btn btn-dark wa" href="#" data-msg="Hola Dr. Aquino, quisiera agendar un turno."><i data-lucide="calendar-check"></i>Agendar un turno</a>
+  <a class="btn btn-dark wa" href="#" data-msg="Hola Dr. Aquino, quisiera agendar un turno."><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Agendar un turno</a>
 </nav>
 
 <main>
@@ -357,21 +382,21 @@ section[id]{scroll-margin-top:72px}
   <section class="hero" id="inicio">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow reveal">Dr. Javier Aquino · Derecho Previsional</div>
-        <h1 class="reveal">Para una buena jubilación, es clave <em>planificar</em>.</h1>
-        <p class="lead reveal">Analizamos detalladamente tu situación previsional. Recalculamos tu haber jubilatorio y corregimos las diferencias. Planificación previsional y todo tipo de trámites ante ANSES. De esta manera aseguramos que recibas lo que te corresponde.</p>
-        <div class="ctas reveal">
-          <a class="btn btn-dark wa" href="#" data-msg="Hola Dr. Aquino, quisiera agendar un turno."><i data-lucide="calendar-check"></i>Agendar un turno</a>
+        <div class="eyebrow">Dr. Javier Aquino · Derecho Previsional</div>
+        <h1>Para una buena jubilación, es clave <em>planificar</em>.</h1>
+        <p class="lead">Analizamos detalladamente tu situación previsional. Recalculamos tu haber jubilatorio y corregimos las diferencias. Planificación previsional y todo tipo de trámites ante ANSES. De esta manera aseguramos que recibas lo que te corresponde.</p>
+        <div class="ctas">
+          <a class="btn btn-dark wa" href="#" data-msg="Hola Dr. Aquino, quisiera agendar un turno."><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Agendar un turno</a>
           <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
         </div>
-        <div class="facts reveal">
+        <div class="facts">
           <div class="fact"><strong>Desde 2012</strong><span>Derecho Previsional</span></div>
           <div class="fact"><strong>Matrícula federal</strong><span>Para todo el país</span></div>
           <div class="fact"><strong>Presencial y a distancia</strong><span>Villa Ocampo · Santa Fe</span></div>
         </div>
       </div>
-      <figure class="hero-fig reveal">
-        <div class="photo hero-photo"><img src="img/javier-estudio.jpg" alt="Dr. Javier Aquino en su estudio jurídico"><span class="ph">Foto · estudio</span></div>
+      <figure class="hero-fig">
+        <div class="photo hero-photo"><img src="img/javier-estudio.webp" width="566" height="782" alt="Dr. Javier Aquino en su estudio jurídico" fetchpriority="high"><span class="ph">Foto · estudio</span></div>
         <figcaption class="caption"><span>Estudio jurídico</span><span>Villa Ocampo · Santa Fe</span></figcaption>
       </figure>
     </div>
@@ -381,7 +406,7 @@ section[id]{scroll-margin-top:72px}
   <section class="about" id="sobre-mi">
     <div class="wrap about-grid">
       <figure class="reveal">
-        <div class="photo"><img src="img/entrevista-tv.webp" alt="Dr. Javier Aquino durante una entrevista en Televideo Informa"><span class="ph">Foto · Javier Aquino</span></div>
+        <div class="photo"><img src="img/entrevista-tv.webp" width="1100" height="619" loading="lazy" decoding="async" alt="Dr. Javier Aquino durante una entrevista en Televideo Informa"><span class="ph">Foto · Javier Aquino</span></div>
         <figcaption class="caption"><span>Entrevista en Televideo Informa</span><span>Divulgación previsional</span></figcaption>
       </figure>
       <div class="about-text">
@@ -390,11 +415,11 @@ section[id]{scroll-margin-top:72px}
         <p class="reveal">Soy el Dr. Javier Aquino, abogado matriculado en el Colegio de Abogados de la Cuarta Circunscripción Judicial de la Provincia de Santa Fe, dedicado al Derecho Previsional y al Derecho de la Seguridad Social desde el año 2012.</p>
         <p class="reveal">Brindo asesoramiento en jubilaciones, pensiones, reajustes de haberes, planificación previsional y otros trámites vinculados con ANSES. Analizo la historia laboral y previsional de cada persona para identificar los aportes registrados, detectar posibles inconsistencias y evaluar las alternativas que correspondan según cada situación.</p>
         <p class="reveal">La atención es directa y personalizada, tanto de manera presencial en la ciudad de Villa Ocampo (SF) como a distancia cuando el trámite o la consulta lo permiten. Contamos con matrícula federal para todo el país.</p>
-        <div class="matricula reveal"><i data-lucide="award"></i><span>Colegio de Abogados · 4.ª Circunscripción Judicial de Santa Fe · T° I F° 222 · Matrícula federal</span></div>
+        <div class="matricula reveal"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>Colegio de Abogados · 4.ª Circunscripción Judicial de Santa Fe · T° I F° 222 · Matrícula federal</span></div>
         <ul class="values reveal">
-          <li><i data-lucide="check"></i>Rigor técnico jurídico en materia de seguridad social</li>
-          <li><i data-lucide="check"></i>Atención directa y personalizada para cada cliente</li>
-          <li><i data-lucide="check"></i>Seguimiento claro y transparente de cada trámite</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Rigor técnico jurídico en materia de seguridad social</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Atención directa y personalizada para cada cliente</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Seguimiento claro y transparente de cada trámite</li>
         </ul>
         <p class="reveal">Mi objetivo es brindar un asesoramiento previsional integral, explicar las alternativas disponibles y mantener al cliente informado durante las distintas etapas de su trámite o reclamo, buscando la mejor resolución en cada caso concreto.</p>
       </div>
@@ -410,12 +435,12 @@ section[id]{scroll-margin-top:72px}
         <p class="reveal">Analizamos cada caso a partir de la historia laboral y la documentación disponible para definir la alternativa que corresponde y gestionar el trámite ante ANSES.</p>
       </div>
       <div class="cards">
-        <article class="card reveal"><div class="ico"><i data-lucide="landmark"></i></div><h3>Jubilación</h3><p>Planificación previsional, análisis de aportes, moratorias, recálculo del haber y corrección de diferencias. Todo tipo de trámites jubilatorios ante ANSES.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por mi jubilación.">Consultar por WhatsApp <i data-lucide="arrow-right"></i></a></article>
-        <article class="card dark reveal"><div class="ico"><i data-lucide="heart-handshake"></i></div><h3>Pensión por viudez</h3><p>Pensión directa y derivada para cónyuges y convivientes. Acreditación de convivencia, regularidad de aportes y reclamos ante rechazos por divergencia de domicilios.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por una pensión por viudez.">Consultar por WhatsApp <i data-lucide="arrow-right"></i></a></article>
-        <article class="card reveal"><div class="ico"><i data-lucide="hand-heart"></i></div><h3>Pensiones no contributivas</h3><p>PNC por invalidez, por vejez y para madre de 7 hijos. Asesoramiento sobre los requisitos de cada una y gestión del trámite ante ANSES.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por una pensión no contributiva.">Consultar por WhatsApp <i data-lucide="arrow-right"></i></a></article>
-        <article class="card dark reveal"><div class="ico"><i data-lucide="user-round-check"></i></div><h3>Pensión Universal al Adulto Mayor</h3><p>PUAM para personas de 65 años o más sin acceso a una jubilación o pensión contributiva. Análisis de requisitos, residencia e incompatibilidades.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por la PUAM.">Consultar por WhatsApp <i data-lucide="arrow-right"></i></a></article>
-        <article class="card reveal"><div class="ico"><i data-lucide="shield-plus"></i></div><h3>Retiro por invalidez</h3><p>Análisis de requisitos, preparación del trámite ante la Comisión Médica, apelaciones ante dictámenes desfavorables y revisión judicial.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por un retiro por invalidez.">Consultar por WhatsApp <i data-lucide="arrow-right"></i></a></article>
-        <article class="card cta reveal"><div class="ico"><i data-lucide="message-circle"></i></div><h3>¿No sabés por dónde empezar?</h3><p>Contanos tu situación y te orientamos sobre el trámite que corresponde a tu caso. ¡Consultanos ahora!</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta previsional.">Consultar ahora <i data-lucide="arrow-right"></i></a></article>
+        <article class="card reveal"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></div><h3>Jubilación</h3><p>Planificación previsional, análisis de aportes, moratorias, recálculo del haber y corrección de diferencias. Todo tipo de trámites jubilatorios ante ANSES.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por mi jubilación.">Consultar por WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+        <article class="card dark reveal"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-heart-handshake"/></svg></div><h3>Pensión por viudez</h3><p>Pensión directa y derivada para cónyuges y convivientes. Acreditación de convivencia, regularidad de aportes y reclamos ante rechazos por divergencia de domicilios.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por una pensión por viudez.">Consultar por WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+        <article class="card reveal"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-hand-heart"/></svg></div><h3>Pensiones no contributivas</h3><p>PNC por invalidez, por vejez y para madre de 7 hijos. Asesoramiento sobre los requisitos de cada una y gestión del trámite ante ANSES.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por una pensión no contributiva.">Consultar por WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+        <article class="card dark reveal"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-user-round-check"/></svg></div><h3>Pensión Universal al Adulto Mayor</h3><p>PUAM para personas de 65 años o más sin acceso a una jubilación o pensión contributiva. Análisis de requisitos, residencia e incompatibilidades.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por la PUAM.">Consultar por WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+        <article class="card reveal"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-shield-plus"/></svg></div><h3>Retiro por invalidez</h3><p>Análisis de requisitos, preparación del trámite ante la Comisión Médica, apelaciones ante dictámenes desfavorables y revisión judicial.</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera consultar por un retiro por invalidez.">Consultar por WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+        <article class="card cta reveal"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></div><h3>¿No sabés por dónde empezar?</h3><p>Contanos tu situación y te orientamos sobre el trámite que corresponde a tu caso. ¡Consultanos ahora!</p><a class="link wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta previsional.">Consultar ahora <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
       </div>
     </div>
   </section>
@@ -442,17 +467,17 @@ section[id]{scroll-margin-top:72px}
         <div>
           <div class="eyebrow reveal">La consulta</div>
           <h3 class="reveal" style="margin-top:16px">¿Qué analizo en la consulta de planificación?</h3>
-          <a class="btn btn-gold wa reveal" style="margin-top:28px" href="#" data-msg="Hola Dr. Aquino, quisiera agendar una consulta de planificación previsional."><i data-lucide="calendar-check"></i>Agendar consulta</a>
+          <a class="btn btn-gold wa reveal" style="margin-top:28px" href="#" data-msg="Hola Dr. Aquino, quisiera agendar una consulta de planificación previsional."><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Agendar consulta</a>
         </div>
         <ul class="checklist reveal">
-          <li><i data-lucide="check"></i>Historia laboral completa registrada en ANSES y AFIP</li>
-          <li><i data-lucide="check"></i>Períodos de aportes faltantes y sus causas</li>
-          <li><i data-lucide="check"></i>Posibilidad de reconocimiento de servicios no registrados (trabajo informal)</li>
-          <li><i data-lucide="check"></i>Aplicabilidad de moratorias o regímenes de regularización vigentes</li>
-          <li><i data-lucide="check"></i>Regímenes especiales según la actividad (docentes, insalubres, construcción, transportes)</li>
-          <li><i data-lucide="check"></i>Convenios internacionales de reciprocidad si hubo trabajo en el exterior</li>
-          <li><i data-lucide="check"></i>Estimación del haber jubilatorio según distintos escenarios</li>
-          <li><i data-lucide="check"></i>Plan de acción y cronograma según los requisitos pendientes</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Historia laboral completa registrada en ANSES y AFIP</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Períodos de aportes faltantes y sus causas</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Posibilidad de reconocimiento de servicios no registrados (trabajo informal)</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Aplicabilidad de moratorias o regímenes de regularización vigentes</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Regímenes especiales según la actividad (docentes, insalubres, construcción, transportes)</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Convenios internacionales de reciprocidad si hubo trabajo en el exterior</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Estimación del haber jubilatorio según distintos escenarios</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan de acción y cronograma según los requisitos pendientes</li>
         </ul>
       </div>
 
@@ -464,10 +489,11 @@ section[id]{scroll-margin-top:72px}
   </section>
 
   <!-- FRASE -->
-  <section class="banner">
-    <div class="photo"><img src="img/escritorio.jpg" alt=""><span class="ph"></span></div>
+  <!-- Para agregar una foto de fondo: <div class="photo"><img src="img/escritorio.webp" alt="" loading="lazy"></div> -->
+  <div class="banner">
+    <div class="photo"></div>
     <blockquote class="reveal">Anticiparse es la decisión más <em>inteligente</em> que puede tomar un futuro jubilado.</blockquote>
-  </section>
+  </div>
 
   <!-- GUÍA PREVISIONAL (sector didáctico) Y CLIENTES SATISFECHOS
        Fotos de clientes: img/clientes/ (publicar solo con autorización de cada cliente). -->
@@ -480,13 +506,13 @@ section[id]{scroll-margin-top:72px}
       </div>
 
       <div class="case-tabs reveal" role="tablist">
-        <button class="active" role="tab" data-case="moratorias">Moratorias</button>
-        <button role="tab" data-case="invalidez">Retiro por invalidez</button>
-        <button role="tab" data-case="pensiones">Pensión por fallecimiento</button>
-        <button role="tab" data-case="convivientes">Convivientes</button>
-        <button role="tab" data-case="puam">PUAM</button>
-        <button role="tab" data-case="pnc">PNC</button>
-        <button role="tab" data-case="amparo">Amparo por mora</button>
+        <button class="active" role="tab" aria-selected="true" data-case="moratorias">Moratorias</button>
+        <button role="tab" aria-selected="false" data-case="invalidez">Retiro por invalidez</button>
+        <button role="tab" aria-selected="false" data-case="pensiones">Pensión por fallecimiento</button>
+        <button role="tab" aria-selected="false" data-case="convivientes">Convivientes</button>
+        <button role="tab" aria-selected="false" data-case="puam">PUAM</button>
+        <button role="tab" aria-selected="false" data-case="pnc">PNC</button>
+        <button role="tab" aria-selected="false" data-case="amparo">Amparo por mora</button>
       </div>
 
       <div class="reveal">
@@ -498,7 +524,7 @@ section[id]{scroll-margin-top:72px}
             <p>Las moratorias permiten regularizar determinados períodos sin aportes para completar los servicios necesarios para jubilarse. No cubren cualquier período faltante ni garantizan el acceso a la jubilación: hay que revisar la edad, la historia laboral y las condiciones de cada régimen.</p>
             <div class="compare">
               <div>
-                <h5>Opción 1<b>Moratoria Ley 24.476</b></h5>
+                <h4>Opción 1<b>Moratoria Ley 24.476</b></h4>
                 <ul>
                   <li>Períodos entre el 1/1/1955 y el 30/9/1993, desde los 18 años de edad.</li>
                   <li>Sujeta a una evaluación socioeconómica.</li>
@@ -507,7 +533,7 @@ section[id]{scroll-margin-top:72px}
                 </ul>
               </div>
               <div class="dark">
-                <h5>Opción 2<b>UCAP · Ley 27.705</b></h5>
+                <h4>Opción 2<b>UCAP · Ley 27.705</b></h4>
                 <ul>
                   <li>Para trabajadores en actividad: mujeres de 50 a 59 años y varones de 55 a 64.</li>
                   <li>Períodos desde los 18 años hasta marzo de 2012, sin actividad registrada en esos períodos.</li>
@@ -562,7 +588,7 @@ section[id]{scroll-margin-top:72px}
             <p>El sistema previsional reconoce dos tipos de pensión según la situación del causante al momento de su fallecimiento. Los requisitos, la documentación y los plazos varían en cada caso.</p>
             <div class="compare">
               <div>
-                <h5>Tipo 1<b>Pensión directa</b></h5>
+                <h4>Tipo 1<b>Pensión directa</b></h4>
                 <ul>
                   <li>Por el fallecimiento de un trabajador activo, en relación de dependencia o autónomo.</li>
                   <li>Se exige regularidad de aportes al momento del fallecimiento.</li>
@@ -571,7 +597,7 @@ section[id]{scroll-margin-top:72px}
                 </ul>
               </div>
               <div class="dark">
-                <h5>Tipo 2<b>Pensión derivada</b></h5>
+                <h4>Tipo 2<b>Pensión derivada</b></h4>
                 <ul>
                   <li>Por el fallecimiento de quien ya era jubilado.</li>
                   <li>Se deriva del beneficio que venía percibiendo el causante.</li>
@@ -705,10 +731,10 @@ section[id]{scroll-margin-top:72px}
       </div>
 
       <div class="case-tabs reveal" role="tablist">
-        <button class="active" role="tab" data-case="exito-invalidez">Retiro por invalidez</button>
-        <button role="tab" data-case="exito-pension">Pensión por fallecimiento</button>
-        <button role="tab" data-case="exito-construccion">Jubilación · Construcción</button>
-        <button role="tab" data-case="exito-rural">Jubilación · Peón rural</button>
+        <button class="active" role="tab" aria-selected="true" data-case="exito-invalidez">Retiro por invalidez</button>
+        <button role="tab" aria-selected="false" data-case="exito-pension">Pensión por fallecimiento</button>
+        <button role="tab" aria-selected="false" data-case="exito-construccion">Jubilación · Construcción</button>
+        <button role="tab" aria-selected="false" data-case="exito-rural">Jubilación · Peón rural</button>
       </div>
 
       <div class="reveal">
@@ -769,19 +795,19 @@ section[id]{scroll-margin-top:72px}
           <p class="reveal">Cada jubilación, pensión o reclamo resuelto es una historia de acompañamiento. Tocá una foto para verla completa.</p>
         </div>
         <div class="arrows reveal">
-          <button id="tPrev" aria-label="Anterior"><i data-lucide="arrow-left"></i></button>
-          <button id="tNext" aria-label="Siguiente"><i data-lucide="arrow-right"></i></button>
+          <button id="tPrev" aria-label="Anterior"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+          <button id="tNext" aria-label="Siguiente"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
         </div>
       </div>
       <!-- Para sumar fotos: copiarlas en img/clientes/ y agregar un <button class="shot"> más -->
       <div class="clients reveal" id="clients">
-        <button class="shot"><img src="img/clientes/cliente-1.jpg" alt="El Dr. Javier Aquino junto a una clienta con su resolución de ANSES"></button>
-        <button class="shot"><img src="img/clientes/cliente-2.webp" alt="El Dr. Javier Aquino junto a un cliente"></button>
-        <button class="shot"><img src="img/clientes/cliente-3.webp" alt="El Dr. Javier Aquino en su estudio con un cliente"></button>
-        <button class="shot"><img src="img/clientes/cliente-4.webp" alt="Un cliente conforme junto al Dr. Javier Aquino en el estudio"></button>
-        <button class="shot"><img src="img/clientes/cliente-5.webp" alt="El Dr. Javier Aquino junto a una clienta"></button>
-        <button class="shot"><img src="img/clientes/cliente-6.webp" alt="El Dr. Javier Aquino junto a una clienta"></button>
-        <button class="shot wide"><img src="img/clientes/cliente-7.jpg" alt="El Dr. Javier Aquino celebrando junto a una clienta en el estudio"></button>
+        <button class="shot"><img src="img/clientes/cliente-1.webp" width="601" height="1000" loading="lazy" decoding="async" alt="El Dr. Javier Aquino junto a una clienta con su resolución de ANSES"></button>
+        <button class="shot"><img src="img/clientes/cliente-2.webp" width="461" height="1000" loading="lazy" decoding="async" alt="El Dr. Javier Aquino junto a un cliente"></button>
+        <button class="shot"><img src="img/clientes/cliente-3.webp" width="461" height="1000" loading="lazy" decoding="async" alt="El Dr. Javier Aquino en su estudio con un cliente"></button>
+        <button class="shot"><img src="img/clientes/cliente-4.webp" width="461" height="1000" loading="lazy" decoding="async" alt="Un cliente conforme junto al Dr. Javier Aquino en el estudio"></button>
+        <button class="shot"><img src="img/clientes/cliente-5.webp" width="450" height="1000" loading="lazy" decoding="async" alt="El Dr. Javier Aquino junto a una clienta"></button>
+        <button class="shot"><img src="img/clientes/cliente-6.webp" width="569" height="1000" loading="lazy" decoding="async" alt="El Dr. Javier Aquino junto a una clienta"></button>
+        <button class="shot wide"><img src="img/clientes/cliente-7.webp" width="1100" height="619" loading="lazy" decoding="async" alt="El Dr. Javier Aquino celebrando junto a una clienta en el estudio"></button>
       </div>
       <div class="dots" id="tDots"></div>
     </div>
@@ -794,7 +820,7 @@ section[id]{scroll-margin-top:72px}
         <div class="eyebrow reveal">Preguntas frecuentes</div>
         <h2 class="reveal">Antes de la primera consulta</h2>
         <p class="reveal">Si tu duda no aparece acá, escribinos y te respondemos de forma personal.</p>
-        <a class="link wa reveal" style="margin-top:26px" href="#" data-msg="Hola Dr. Aquino, tengo una consulta.">Hacer una consulta <i data-lucide="arrow-right"></i></a>
+        <a class="link wa reveal" style="margin-top:26px" href="#" data-msg="Hola Dr. Aquino, tengo una consulta.">Hacer una consulta <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
       <div class="faq-list reveal">
         <div class="q"><button aria-expanded="false">¿Cómo agendo un turno?<i></i></button><div class="a"><div><p>Escribinos por WhatsApp al 3482 25-3919 desde cualquiera de los botones de esta página, de lunes a viernes de 9 a 18 hs. Contanos brevemente tu situación y coordinamos día, horario y modalidad de la consulta.</p></div></div></div>
@@ -815,15 +841,15 @@ section[id]{scroll-margin-top:72px}
         <h2 class="reveal">Tu consulta puede ser el primer paso hacia una <em>buena jubilación</em></h2>
         <p class="reveal">Escribinos por WhatsApp o por correo electrónico y agendá tu turno para una consulta presencial o a distancia.</p>
         <div class="btns reveal">
-          <a class="btn btn-gold wa" href="#" data-msg="Hola Dr. Aquino, quisiera agendar un turno."><i data-lucide="calendar-check"></i>Agendar un turno</a>
-          <a class="btn btn-line-light wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta."><i data-lucide="message-circle"></i>Escribir por WhatsApp</a>
+          <a class="btn btn-gold wa" href="#" data-msg="Hola Dr. Aquino, quisiera agendar un turno."><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Agendar un turno</a>
+          <a class="btn btn-line-light wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta."><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Escribir por WhatsApp</a>
         </div>
       </div>
       <div class="info reveal">
-        <div><i data-lucide="phone"></i><p><small>WhatsApp</small><span><a class="wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta.">3482 25-3919</a></span></p></div>
-        <div><i data-lucide="mail"></i><p><small>Correo electrónico</small><span><a href="mailto:drjavieraquino@gmail.com">drjavieraquino@gmail.com</a></span></p></div>
-        <div><i data-lucide="clock"></i><p><small>Horario de atención</small><span>Lunes a viernes de 9 a 18 hs</span></p></div>
-        <div><i data-lucide="map-pin"></i><p><small>Atención</small><span>Presencial en Villa Ocampo (SF) y a distancia · Matrícula federal</span></p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><p><small>WhatsApp</small><span><a class="wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta.">3482 25-3919</a></span></p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><p><small>Correo electrónico</small><span><a href="mailto:drjavieraquino@gmail.com">drjavieraquino@gmail.com</a></span></p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><p><small>Horario de atención</small><span>Lunes a viernes de 9 a 18 hs</span></p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><p><small>Atención</small><span>Presencial en Villa Ocampo (SF) y a distancia · Matrícula federal</span></p></div>
       </div>
     </div>
   </section>
@@ -836,29 +862,24 @@ section[id]{scroll-margin-top:72px}
         <a href="#inicio" class="brand"><b>Javier Aquino</b><small>Abogado previsionalista</small></a>
         <p style="margin-top:18px;max-width:300px;color:inherit">Derecho Previsional y de la Seguridad Social desde 2012. Atención presencial en Villa Ocampo y a distancia en todo el país.</p>
       </div>
-      <div><h5>Navegación</h5><ul><li><a href="#inicio">Inicio</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#planificacion">Planificación</a></li><li><a href="#guia">Guía previsional</a></li><li><a href="#casos">Casos de éxito</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
-      <div><h5>Servicios</h5><ul><li>Jubilación</li><li>Pensión por viudez</li><li>Pensiones no contributivas</li><li>Pensión Universal al Adulto Mayor</li><li>Retiro por invalidez</li></ul></div>
-      <div><h5>Contacto</h5><ul><li><a class="wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta.">WhatsApp · 3482 25-3919</a></li><li><a href="mailto:drjavieraquino@gmail.com">drjavieraquino@gmail.com</a></li><li>Lunes a viernes de 9 a 18 hs</li><li>Villa Ocampo, Santa Fe</li></ul></div>
+      <div><p class="foot-h">Navegación</p><ul><li><a href="#inicio">Inicio</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#planificacion">Planificación</a></li><li><a href="#guia">Guía previsional</a></li><li><a href="#casos">Casos de éxito</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><p class="foot-h">Servicios</p><ul><li>Jubilación</li><li>Pensión por viudez</li><li>Pensiones no contributivas</li><li>Pensión Universal al Adulto Mayor</li><li>Retiro por invalidez</li></ul></div>
+      <div><p class="foot-h">Contacto</p><ul><li><a class="wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta.">WhatsApp · 3482 25-3919</a></li><li><a href="mailto:drjavieraquino@gmail.com">drjavieraquino@gmail.com</a></li><li>Lunes a viernes de 9 a 18 hs</li><li>Villa Ocampo, Santa Fe</li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="year"></span> Dr. Javier Aquino · Abogado</span><a href="#inicio">Volver arriba ↑</a></div>
   </div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto de cliente">
-  <img id="lbImg" alt="">
-  <button class="lb-close" id="lbClose" aria-label="Cerrar"><i data-lucide="x"></i></button>
-  <button class="lb-prev" id="lbPrev" aria-label="Foto anterior"><i data-lucide="arrow-left"></i></button>
-  <button class="lb-next" id="lbNext" aria-label="Foto siguiente"><i data-lucide="arrow-right"></i></button>
+  <button class="lb-close" id="lbClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button class="lb-prev" id="lbPrev" aria-label="Foto anterior"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+  <button class="lb-next" id="lbNext" aria-label="Foto siguiente"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
   <span class="lb-count" id="lbCount"></span>
 </div>
 
-<a class="wa-float wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta." aria-label="Escribir por WhatsApp"><i data-lucide="message-circle"></i></a>
+<a class="wa-float wa" href="#" data-msg="Hola Dr. Aquino, quisiera hacer una consulta." aria-label="Escribir por WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></a>
 
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
-  // Íconos
-  if (window.lucide) lucide.createIcons();
-
   // Enlaces de WhatsApp con mensaje precargado
   const WA = '5493482253919';
   document.querySelectorAll('.wa').forEach(a => {
@@ -877,6 +898,7 @@ section[id]{scroll-margin-top:72px}
   const toggle = open => { drawer.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
   burger.addEventListener('click', () => toggle(!drawer.classList.contains('open')));
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  matchMedia('(min-width:1000px)').addEventListener('change', e => { if (e.matches) toggle(false); });
 
   // Header con borde al hacer scroll
   const header = document.getElementById('top');
@@ -891,7 +913,7 @@ section[id]{scroll-margin-top:72px}
   // Guía previsional y casos de éxito: pestañas (cada sección por separado)
   document.querySelectorAll('.case-tabs button').forEach(b => b.addEventListener('click', () => {
     const sec = b.closest('section');
-    sec.querySelectorAll('.case-tabs button').forEach(x => x.classList.toggle('active', x === b));
+    sec.querySelectorAll('.case-tabs button').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b); });
     sec.querySelectorAll('.case').forEach(c => c.classList.toggle('active', c.dataset.case === b.dataset.case));
     b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   }));
@@ -915,7 +937,8 @@ section[id]{scroll-margin-top:72px}
   syncDots();
 
   // Visor de fotos a pantalla completa
-  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+  const lb = document.getElementById('lightbox'), lbImg = document.createElement('img'), lbCount = document.getElementById('lbCount');
+  lb.prepend(lbImg);
   let lbIndex = 0;
   const showLb = i => {
     lbIndex = (i + shots.length) % shots.length;
@@ -924,7 +947,7 @@ section[id]{scroll-margin-top:72px}
     lbCount.textContent = (lbIndex + 1) + ' / ' + shots.length;
   };
   const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
-  shots.forEach((s, i) => s.addEventListener('click', () => { showLb(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }));
+  shots.forEach((s, i) => s.addEventListener('click', () => { showLb(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); }));
   document.getElementById('lbClose').onclick = closeLb;
   document.getElementById('lbPrev').onclick = e => { e.stopPropagation(); showLb(lbIndex - 1); };
   document.getElementById('lbNext').onclick = e => { e.stopPropagation(); showLb(lbIndex + 1); };
