@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#141312">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141312'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23c9ad84'%3EJA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Dr. Javier Aquino · Abogado previsionalista">
@@ -506,18 +506,18 @@ section[id]{scroll-margin-top:72px}
       </div>
 
       <div class="case-tabs reveal" role="tablist">
-        <button class="active" role="tab" aria-selected="true" data-case="moratorias">Moratorias</button>
-        <button role="tab" aria-selected="false" data-case="invalidez">Retiro por invalidez</button>
-        <button role="tab" aria-selected="false" data-case="pensiones">Pensión por fallecimiento</button>
-        <button role="tab" aria-selected="false" data-case="convivientes">Convivientes</button>
-        <button role="tab" aria-selected="false" data-case="puam">PUAM</button>
-        <button role="tab" aria-selected="false" data-case="pnc">PNC</button>
-        <button role="tab" aria-selected="false" data-case="amparo">Amparo por mora</button>
+        <button class="active" role="tab" aria-selected="true" aria-controls="panel-moratorias" data-case="moratorias">Moratorias</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-invalidez" data-case="invalidez">Retiro por invalidez</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-pensiones" data-case="pensiones">Pensión por fallecimiento</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-convivientes" data-case="convivientes">Convivientes</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-puam" data-case="puam">PUAM</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-pnc" data-case="pnc">PNC</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-amparo" data-case="amparo">Amparo por mora</button>
       </div>
 
       <div class="reveal">
         <!-- MORATORIAS -->
-        <article class="case active" data-case="moratorias">
+        <article class="case active" data-case="moratorias" id="panel-moratorias" role="tabpanel">
           <div class="case-body">
             <span class="tag">Moratoria previsional</span>
             <h3>¿Qué es la moratoria previsional y cómo funciona?</h3>
@@ -548,7 +548,7 @@ section[id]{scroll-margin-top:72px}
         </article>
 
         <!-- RETIRO POR INVALIDEZ -->
-        <article class="case" data-case="invalidez">
+        <article class="case" data-case="invalidez" id="panel-invalidez" role="tabpanel">
           <div class="case-body">
             <span class="tag">Retiro por invalidez</span>
             <h3>¿Qué es el retiro por invalidez?</h3>
@@ -581,7 +581,7 @@ section[id]{scroll-margin-top:72px}
         </article>
 
         <!-- PENSIÓN POR FALLECIMIENTO -->
-        <article class="case" data-case="pensiones">
+        <article class="case" data-case="pensiones" id="panel-pensiones" role="tabpanel">
           <div class="case-body">
             <span class="tag">Pensión por fallecimiento</span>
             <h3>Pensión directa y pensión derivada: ¿cuál es la diferencia?</h3>
@@ -632,7 +632,7 @@ section[id]{scroll-margin-top:72px}
         </article>
 
         <!-- CONVIVIENTES -->
-        <article class="case" data-case="convivientes">
+        <article class="case" data-case="convivientes" id="panel-convivientes" role="tabpanel">
           <div class="case-body">
             <span class="tag">Pensión para convivientes</span>
             <h3>Requisitos y dificultades frecuentes</h3>
@@ -666,7 +666,7 @@ section[id]{scroll-margin-top:72px}
         </article>
 
         <!-- PUAM -->
-        <article class="case" data-case="puam">
+        <article class="case" data-case="puam" id="panel-puam" role="tabpanel">
           <div class="case-body">
             <span class="tag">PUAM</span>
             <h3>Pensión Universal para el Adulto Mayor</h3>
@@ -691,7 +691,7 @@ section[id]{scroll-margin-top:72px}
         </article>
 
         <!-- PNC -->
-        <article class="case" data-case="pnc">
+        <article class="case" data-case="pnc" id="panel-pnc" role="tabpanel">
           <div class="case-body">
             <span class="tag">PNC</span>
             <h3>Pensiones No Contributivas</h3>
@@ -707,7 +707,7 @@ section[id]{scroll-margin-top:72px}
         </article>
 
         <!-- AMPARO POR MORA -->
-        <article class="case" data-case="amparo">
+        <article class="case" data-case="amparo" id="panel-amparo" role="tabpanel">
           <div class="case-body">
             <span class="tag">Amparo por mora</span>
             <h3>Cuando ANSES no resuelve tu trámite</h3>
@@ -731,14 +731,14 @@ section[id]{scroll-margin-top:72px}
       </div>
 
       <div class="case-tabs reveal" role="tablist">
-        <button class="active" role="tab" aria-selected="true" data-case="exito-invalidez">Retiro por invalidez</button>
-        <button role="tab" aria-selected="false" data-case="exito-pension">Pensión por fallecimiento</button>
-        <button role="tab" aria-selected="false" data-case="exito-construccion">Jubilación · Construcción</button>
-        <button role="tab" aria-selected="false" data-case="exito-rural">Jubilación · Peón rural</button>
+        <button class="active" role="tab" aria-selected="true" aria-controls="panel-exito-invalidez" data-case="exito-invalidez">Retiro por invalidez</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-exito-pension" data-case="exito-pension">Pensión por fallecimiento</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-exito-construccion" data-case="exito-construccion">Jubilación · Construcción</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-exito-rural" data-case="exito-rural">Jubilación · Peón rural</button>
       </div>
 
       <div class="reveal">
-        <article class="case active" data-case="exito-invalidez">
+        <article class="case active" data-case="exito-invalidez" id="panel-exito-invalidez" role="tabpanel">
           <div class="case-body">
             <span class="tag">Caso real · Retiro por invalidez</span>
             <h3>Retiro por invalidez (RTI) tras el rechazo de la Comisión Médica</h3>
@@ -750,7 +750,7 @@ section[id]{scroll-margin-top:72px}
           </div>
         </article>
 
-        <article class="case" data-case="exito-pension">
+        <article class="case" data-case="exito-pension" id="panel-exito-pension" role="tabpanel">
           <div class="case-body">
             <span class="tag">Caso real · Pensión por fallecimiento</span>
             <h3>Pensión por fallecimiento de un trabajador con aportes irregulares</h3>
@@ -762,7 +762,7 @@ section[id]{scroll-margin-top:72px}
           </div>
         </article>
 
-        <article class="case" data-case="exito-construccion">
+        <article class="case" data-case="exito-construccion" id="panel-exito-construccion" role="tabpanel">
           <div class="case-body">
             <span class="tag">Caso real · Jubilación</span>
             <h3>Jubilación con aportes faltantes y servicios insalubres</h3>
@@ -774,7 +774,7 @@ section[id]{scroll-margin-top:72px}
           </div>
         </article>
 
-        <article class="case" data-case="exito-rural">
+        <article class="case" data-case="exito-rural" id="panel-exito-rural" role="tabpanel">
           <div class="case-body">
             <span class="tag">Caso real · Jubilación</span>
             <h3>Jubilación de un peón rural con aportes faltantes</h3>
