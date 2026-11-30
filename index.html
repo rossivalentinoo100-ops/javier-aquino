@@ -91,7 +91,14 @@ header.scrolled{border-color:var(--line)}
 .photo{position:relative;overflow:hidden;background:linear-gradient(135deg,#3a332c,#16130f);min-height:260px}
 .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
 .photo img[data-missing]{display:none}
-.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.35);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase}
+.photo .ph{position:absolute;inset:0;display:none;place-items:center;color:rgba(255,255,255,.35);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase}
+.photo img[data-missing]+.ph{display:grid}
+/* Animación mientras cargan las fotos: un brillo que recorre el recuadro y la foto aparece suavemente */
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.is-loading::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.14) 50%,transparent 80%);animation:shimmer 1.4s ease-in-out infinite}
+.js .photo img,.js .shot img{opacity:0;transition:opacity .6s ease}
+.js .photo img.is-loaded,.js .shot img.is-loaded{opacity:1}
 .hero-grid>*,.about-grid>*{min-width:0}
 .caption{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding-top:12px}
 /* Celular: la foto de portada se ve apenas se entra a la página */
@@ -229,7 +236,9 @@ section{padding:90px 0}
 /* Visor de fotos */
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
 .lightbox.open{display:flex}
-.lightbox img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:opacity .4s ease}
+.lightbox.is-loading img{opacity:0}
+.lightbox.is-loading::before{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--gold-soft);animation:spin .8s linear infinite}
 .lightbox button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,19,18,.6);color:#fff;display:grid;place-items:center;cursor:pointer}
 .lightbox button svg{width:20px;height:20px}
 .lb-close{top:14px;right:14px}
@@ -288,7 +297,7 @@ footer a:hover{color:var(--gold-soft)}
 /* Animación de aparición */
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.is-loading::before{animation:none;background:rgba(255,255,255,.06)}.lightbox.is-loading::before{animation-duration:2.4s}}
 
 /* Que el menú fijo no tape los títulos al navegar */
 section[id]{scroll-margin-top:72px}
@@ -885,10 +894,15 @@ section[id]{scroll-margin-top:72px}
 <a class="wa-float wa" href="https://wa.me/5493482253919?text=Hola%20Dr.%20Aquino%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></a>
 
 <script>
-  // Fotos: si el archivo todavía no existe, se ve el fondo provisorio
-  document.querySelectorAll('.photo img').forEach(img => {
-    const miss = () => img.setAttribute('data-missing', '');
-    if (img.complete && !img.naturalWidth) miss(); else img.addEventListener('error', miss);
+  // Fotos: animación mientras cargan; si el archivo no existe, se ve el fondo provisorio
+  document.querySelectorAll('.photo img, .shot img').forEach(img => {
+    const box = img.parentElement;
+    const done = () => { img.classList.add('is-loaded'); box.classList.remove('is-loading'); };
+    const miss = () => { img.setAttribute('data-missing', ''); box.classList.remove('is-loading'); };
+    if (img.complete) { img.naturalWidth ? done() : miss(); return; }
+    box.classList.add('is-loading');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', miss, { once: true });
   });
 
   // Menú móvil
@@ -952,7 +966,10 @@ section[id]{scroll-margin-top:72px}
   const showLb = i => {
     lbIndex = (i + shots.length) % shots.length;
     const img = shots[lbIndex].querySelector('img');
+    lb.classList.add('is-loading');
+    lbImg.onload = lbImg.onerror = () => lb.classList.remove('is-loading');
     lbImg.src = img.src; lbImg.alt = img.alt;
+    if (lbImg.complete && lbImg.naturalWidth) lb.classList.remove('is-loading');
     lbCount.textContent = (lbIndex + 1) + ' / ' + shots.length;
   };
   let lbOpener = null;
